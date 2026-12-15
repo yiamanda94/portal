@@ -84,6 +84,10 @@ main{padding:24px 0 40px}
 .empty{padding:40px;text-align:center;color:var(--mute);background:var(--card);border:1px dashed var(--line);border-radius:16px}
 footer{color:var(--mute);font-size:13px;padding:0 0 32px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.card:hover{transform:none}}
+.upd{font-size:13px;color:var(--c);font-weight:700;margin:2px 0 0}
+.newtag{display:inline-block;vertical-align:middle;margin-left:8px;font-size:12px;font-weight:900;color:#fff;background:#e0387f;padding:2px 10px;border-radius:99px;letter-spacing:.5px;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55}}
+@media(prefers-reduced-motion:reduce){.newtag{animation:none}}
 </style>
 </head>
 <body>
@@ -120,7 +124,7 @@ footer{color:var(--mute);font-size:13px;padding:0 0 32px}
   </div>
 
   <main id="main"><div class="grid" id="grid"></div></main>
-  <footer>更新日期：2026-12-10　｜　風格與排列設定會記在這台裝置上</footer>
+  <footer>更新日期：2026-12-14　｜　風格與排列設定會記在這台裝置上</footer>
 </div>
 
 <script>
@@ -144,29 +148,30 @@ footer{color:var(--mute);font-size:13px;padding:0 0 32px}
   const tools = [
     { title:'傳統通路戰情表', desc:'傳統通路業務戰情，掌握促案與陳列執行進度。', icon:'chart', color:'#ff5a5f',
       chips:['店家查詢','菸架購貨','啤酒五大陳列','酒特陳架','全品項業績'],
-      links:[{type:'web', url:'https://yiamanda94.github.io/NBCRTI/'}] },
+      links:[{type:'web', url:'https://yiamanda94.github.io/NBCRTI/', repo:'NBCRTI'}] },
     { title:'全聯A級點每週巡補回報', desc:'全聯 A 級門市每週巡補拜訪與照片回報。', icon:'shelf', color:'#ff9f1c',
       chips:['全聯','A級點','每週回報'],
-      links:[{type:'web', url:'https://yiamanda94.github.io/PX-A-Wkly-Visit-Rpt/'}] },
+      links:[{type:'web', url:'https://yiamanda94.github.io/PX-A-Wkly-Visit-Rpt/', repo:'PX-A-Wkly-Visit-Rpt'}] },
     { title:'人力配置 × 工作負荷比分析', desc:'各營業所人力配置與工作負荷比分析（主管檢視）。', icon:'people', color:'#8338ec',
       chips:['人力配置','工作負荷比','營業所'],
-      links:[{type:'web', url:'https://yiamanda94.github.io/staffing-report/'}] },
+      links:[{type:'web', url:'https://yiamanda94.github.io/staffing-report/', repo:'staffing-report'}] },
     { title:'通路分布地圖', desc:'北部營業處店家分布，可依通路、地區、駐點、品項篩選。', icon:'map', color:'#2ec4b6',
       chips:['通路','地區','駐點','品項'],
       links:[{type:'m', url:'https://bright-licorice-3c5ece.netlify.app/'}] },
     { title:'啤酒陳列督導追蹤', desc:'主管五大陳列督導與課長每月陳列查核進度追蹤。', icon:'audit', color:'#3a86ff',
       chips:['五大陳列','主任督導','課長查核'],
-      links:[{type:'web', url:'https://yiamanda94.github.io/supervisor-check/display-audit.html'},
+      links:[{type:'web', url:'https://yiamanda94.github.io/supervisor-check/display-audit.html', repo:'supervisor-check'},
              {type:'m',   url:'https://yiamanda94.github.io/supervisor-check/display-audit-m.html'}] },
     { title:'訪員巡店拜訪次數', desc:'統計各訪員巡店拜訪次數，掌握巡訪執行狀況。', icon:'visit', color:'#e0387f',
       chips:['訪員','巡店','拜訪次數'],
-      links:[{type:'web', url:'https://yiamanda94.github.io/Sales-visit-count/'}] },
+      links:[{type:'web', url:'https://yiamanda94.github.io/Sales-visit-count/', repo:'Sales-visit-count'},
+             {type:'m',   url:'https://yiamanda94.github.io/Sales-visit-count/#m'}] },
     { title:'CVS 雲泡罐二位陳列核銷追蹤', desc:'追蹤 CVS 雲泡罐二位陳列獎勵核銷進度，找出尚未核銷店家。', icon:'can', color:'#0096c7',
       note:'承辦／訪銷檢視用', chips:['CVS','雲泡罐','二位陳列','核銷','需輸入密碼'],
-      links:[{type:'web', url:'https://yiamanda94.github.io/CVS-Cloud-Foam-Can-In-store-Display-/'}] },
+      links:[{type:'web', url:'https://yiamanda94.github.io/CVS-Cloud-Foam-Can-In-store-Display-/', repo:'CVS-Cloud-Foam-Can-In-store-Display-'}] },
     { title:'組織整併分析', desc:'北部營業處各營業所組織整併試算，比較業績、人力與工作負荷比。', icon:'org', color:'#e76f51',
       chips:['營業所','組織整併','人力','需輸入密碼'],
-      links:[{type:'web', url:'https://yiamanda94.github.io/dept-analysis/'},
+      links:[{type:'web', url:'https://yiamanda94.github.io/dept-analysis/', repo:'dept-analysis'},
              {type:'m',   url:'https://yiamanda94.github.io/dept-analysis/m.html'}] }
   ];
 
@@ -174,6 +179,7 @@ footer{color:var(--mute);font-size:13px;padding:0 0 32px}
   const root = document.documentElement, grid = document.getElementById('grid'), main = document.getElementById('main');
   const store = { get:k=>{try{return localStorage.getItem('portal-'+k)}catch(e){return null}}, set:(k,v)=>{try{localStorage.setItem('portal-'+k,v)}catch(e){}} };
   const st = { skin: store.get('skin')||'fun', lay: store.get('lay')||'grid', ver:'all', q:'' };
+  const upd = {};
 
   const h = new Date().getHours();
   document.getElementById('hi').textContent = (h<11?'早安':h<14?'午安':h<18?'午安':'晚安') + '，歡迎使用';
@@ -190,7 +196,7 @@ footer{color:var(--mute);font-size:13px;padding:0 0 32px}
       <article class="card" style="${mono?'':'--c:'+t.color}">
         <div class="top" aria-hidden="true"><span class="no">工具 ${tools.indexOf(t)+1}</span>${I[t.icon]}</div>
         <div class="body">
-          <div class="txt"><h2>${esc(t.title)}</h2>${t.note?`<span class="note">${esc(t.note)}</span>`:''}<p>${esc(t.desc)}</p></div>
+          <div class="txt"><h2>${esc(t.title)}${(()=>{const u=upd[t.links.map(l=>l.repo).find(Boolean)];return u&&u.isNew?' <span class="newtag">NEW</span>':''})()}</h2>${t.note?`<span class="note">${esc(t.note)}</span>`:''}<p>${esc(t.desc)}</p>${(()=>{const u=upd[t.links.map(l=>l.repo).find(Boolean)];return u?`<p class="upd">最近更新：${u.date}</p>`:''})()}</div>
           <div class="chips">${t.chips.map(c=>`<span>${esc(c)}</span>`).join('')}</div>
           <div class="acts">${t.links.map((l,j)=>`<a class="btn${j?' alt':''}" href="${esc(l.url)}" target="_blank" rel="noopener">${V[l.type]}${l.type==='m'?'手機版':'網頁版'}</a>`).join('')}</div>
         </div>
@@ -211,6 +217,16 @@ footer{color:var(--mute);font-size:13px;padding:0 0 32px}
   document.querySelectorAll('#ver button').forEach(b=>b.addEventListener('click',()=>{st.ver=b.dataset.v;apply()}));
   document.getElementById('q').addEventListener('input',e=>{st.q=e.target.value;render()});
   apply();
+  const repos = [...new Set(tools.flatMap(t=>t.links.map(l=>l.repo).filter(Boolean)))];
+  Promise.all(repos.map(r => fetch('https://api.github.com/repos/yiamanda94/'+r)
+    .then(x => x.ok ? x.json() : null)
+    .then(j => { if (j && j.pushed_at) {
+      const d = new Date(j.pushed_at);
+      upd[r] = { date: d.toLocaleDateString('zh-TW',{year:'numeric',month:'2-digit',day:'2-digit'}),
+                 isNew: (Date.now() - d.getTime()) < 7*24*60*60*1000 };
+    }})
+    .catch(() => {})
+  )).then(render);
 }
 </script>
 </body>
