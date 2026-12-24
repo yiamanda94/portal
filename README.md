@@ -1,6 +1,6 @@
 # portal
 
-- `index.html`：主管版入口（經理／課長），全部工具
+- `index.html`：原通路管理工具入口（主管用），全部工具
 - `office.html`：營業所版入口（電腦版）
 - `office-m.html`：營業所版（手機版），由 `python3 產生程式/make_mobile.py` 產生，不手改
 

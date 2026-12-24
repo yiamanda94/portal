@@ -107,8 +107,8 @@ footer{color:var(--mute);font-size:13px;padding:0 0 32px}
   <div class="wrap">
     <svg class="deco" viewBox="0 0 200 200" aria-hidden="true"><circle cx="140" cy="60" r="60" fill="#fff"/><circle cx="60" cy="150" r="34" fill="#fff"/><rect x="120" y="130" width="60" height="60" rx="14" fill="#fff"/></svg>
     <p class="hi" id="hi">您好</p>
-    <h1>營業所工具入口 <span class="vpill">#001</span></h1>
-    <p class="sub">營業所日常要用的戰情、巡補、地圖、督導、巡訪、核銷工具。點選按鈕即可另開新分頁查看。</p>
+    <h1>營業所工具入口 <span class="vpill">#002</span></h1>
+    <p class="sub">營業所日常要用的巡補、巡訪、打卡檢核、查核分數、核銷、陳列督導工具。點選按鈕即可另開新分頁查看。</p>
     <div class="stats" id="stats"></div>
   </div>
 </header>
@@ -132,12 +132,12 @@ footer{color:var(--mute);font-size:13px;padding:0 0 32px}
       <label>版本</label>
       <div class="seg" id="ver"><button data-v="all">全部</button><button data-v="m">有手機版</button></div>
     </div>
-    <input id="q" type="search" placeholder="搜尋工具，例如：工作負荷比、地圖" aria-label="搜尋工具">
+    <input id="q" type="search" placeholder="搜尋工具，例如：打卡、核銷" aria-label="搜尋工具">
   </div>
 
   <main id="main"><div class="grid" id="grid"></div></main>
-  <footer>資料截至／產出：2026/12/24　｜　風格與排列設定會記在這台裝置上
-    <details><summary>版本紀錄</summary><table class="log"><tr><th>序號</th><th>日期</th><th>內容</th></tr><tr><td>#001</td><td>2026/12/24</td><td>營業所版入口首版，6 項工具</td></tr></table></details></footer>
+  <footer>資料截至／產出：2026/12/24 10:32　｜　風格與排列設定會記在這台裝置上
+    <details><summary>版本紀錄</summary><table class="log"><tr><th>序號</th><th>日期</th><th>內容</th></tr><tr><td>#001</td><td>2026/12/24</td><td>營業所版入口首版，6 項工具</td></tr><tr><td>#002</td><td>2026/12/24</td><td>改為指定的 6 項工具與順序</td></tr></table></details></footer>
 </div>
 
 <script>
@@ -164,27 +164,28 @@ if (!/[?&]pc=1/.test(location.search) && matchMedia('(max-width:600px)').matches
 
   // ▼ 要新增工具：照格式複製一筆即可（type: web=網頁版、m=手機版）
   const tools = [
-    { title:'傳統通路戰情表', desc:'傳統通路業務戰情，掌握促案與陳列執行進度。', icon:'chart', color:'#ff5a5f',
-      chips:['店家查詢','菸架購貨','啤酒五大陳列','酒特陳架','全品項業績'],
-      links:[{type:'web', url:'https://yiamanda94.github.io/NBCRTI/', repo:'NBCRTI'}] },
     { title:'全聯A級點每週巡補回報', desc:'全聯 A 級門市每週巡補拜訪與照片回報。', icon:'shelf', color:'#ff9f1c',
       chips:['全聯','A級點','每週回報'],
       links:[{type:'web', url:'https://yiamanda94.github.io/PX-A-Wkly-Visit-Rpt/', repo:'PX-A-Wkly-Visit-Rpt'},
              {type:'m',   url:'https://yiamanda94.github.io/PX-A-Wkly-Visit-Rpt/m.html'}] },
-    { title:'通路分布地圖', desc:'北部營業處店家分布，可依通路、地區、駐點、品項篩選。', icon:'map', color:'#2ec4b6',
-      chips:['通路','地區','駐點','品項'],
-      links:[{type:'m', url:'https://bright-licorice-3c5ece.netlify.app/'}] },
-    { title:'啤酒陳列督導追蹤', desc:'主管五大陳列督導與課長每月陳列查核進度追蹤。', icon:'audit', color:'#3a86ff',
-      chips:['五大陳列','主任督導','課長查核'],
-      links:[{type:'web', url:'https://yiamanda94.github.io/supervisor-check/display-audit.html', repo:'supervisor-check'},
-             {type:'m',   url:'https://yiamanda94.github.io/supervisor-check/display-audit-m.html'}] },
     { title:'訪員巡店拜訪次數', desc:'統計各訪員巡店拜訪次數，掌握巡訪執行狀況。', icon:'visit', color:'#e0387f',
       chips:['訪員','巡店','拜訪次數'],
       links:[{type:'web', url:'https://yiamanda94.github.io/Sales-visit-count/', repo:'Sales-visit-count'},
              {type:'m',   url:'https://yiamanda94.github.io/Sales-visit-count/#m'}] },
+    { title:'打卡異常檢核', desc:'檢核訪員打卡位置偏移與異常紀錄，依營業所、訪員快速找出異常。', icon:'pin', color:'#d97706',
+      chips:['打卡','位置偏移','訪員','需輸入密碼'],
+      links:[{type:'web', url:'https://yiamanda94.github.io/abnormal-data/', repo:'abnormal-data'},
+             {type:'m',   url:'https://yiamanda94.github.io/abnormal-data/m.html'}] },
+    { title:'行銷課不定期查核營業所', desc:'彙整行銷課各季不定期查核各營業所的分數與現場照片，達標狀況一目了然。', icon:'score', color:'#2a9d8f',
+      chips:['行銷課','不定期查核','營業所','季分數'],
+      links:[{type:'web', url:'https://yiamanda94.github.io/Marketing-Audit/', repo:'Marketing-Audit'}] },
     { title:'CVS 雲泡罐二位陳列核銷追蹤', desc:'追蹤 CVS 雲泡罐二位陳列獎勵核銷進度，找出尚未核銷店家。', icon:'can', color:'#0096c7',
       chips:['CVS','雲泡罐','二位陳列','核銷','需輸入密碼'],
-      links:[{type:'web', url:'https://yiamanda94.github.io/CVS-Cloud-Foam-Can-In-store-Display-/', repo:'CVS-Cloud-Foam-Can-In-store-Display-'}] }
+      links:[{type:'web', url:'https://yiamanda94.github.io/CVS-Cloud-Foam-Can-In-store-Display-/', repo:'CVS-Cloud-Foam-Can-In-store-Display-'}] },
+    { title:'啤酒陳列督導追蹤', desc:'主管五大陳列督導與課長每月陳列查核進度追蹤。', icon:'audit', color:'#3a86ff',
+      chips:['五大陳列','主任督導','課長查核'],
+      links:[{type:'web', url:'https://yiamanda94.github.io/supervisor-check/display-audit.html', repo:'supervisor-check'},
+             {type:'m',   url:'https://yiamanda94.github.io/supervisor-check/display-audit-m.html'}] }
   ];
 
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
