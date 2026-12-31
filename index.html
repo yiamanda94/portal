@@ -125,7 +125,7 @@ footer{color:var(--mute);font-size:13px;padding:0 0 32px}
   </div>
 
   <main id="main"><div class="grid" id="grid"></div></main>
-  <footer>更新日期：2026-12-18　｜　風格與排列設定會記在這台裝置上</footer>
+  <footer>更新日期：2026-12-31　｜　風格與排列設定會記在這台裝置上</footer>
 </div>
 
 <script>
@@ -202,10 +202,13 @@ footer{color:var(--mute);font-size:13px;padding:0 0 32px}
     const list = tools.filter(t =>
       (st.ver==='all' || t.links.some(l=>l.type==='m')) &&
       (!q || (t.title+t.desc+t.chips.join('')).toLowerCase().includes(q)));
+    // 最近更新的工具排最前面；查不到更新時間的維持原本順序、排在後面
+    const ts = t => { const u = upd[t.links.map(l=>l.repo).find(Boolean)]; return u ? u.ts : 0; };
+    list.sort((a,b) => (ts(b)-ts(a)) || (tools.indexOf(a)-tools.indexOf(b)));
     const mono = getComputedStyle(root).getPropertyValue('--mono').trim()==='1';
     grid.innerHTML = list.length ? list.map((t,i) => `
       <article class="card" style="${mono?'':'--c:'+t.color}">
-        <div class="top" aria-hidden="true"><span class="no">工具 ${tools.indexOf(t)+1}</span>${I[t.icon]}</div>
+        <div class="top" aria-hidden="true"><span class="no">工具 ${i+1}</span>${I[t.icon]}</div>
         <div class="body">
           <div class="txt"><h2>${esc(t.title)}${(()=>{const u=upd[t.links.map(l=>l.repo).find(Boolean)];return u&&u.isNew?' <span class="newtag">NEW</span>':''})()}</h2>${t.note?`<span class="note">${esc(t.note)}</span>`:''}<p>${esc(t.desc)}</p>${(()=>{const u=upd[t.links.map(l=>l.repo).find(Boolean)];return u?`<p class="upd">最近更新：${u.date}</p>`:''})()}</div>
           <div class="chips">${t.chips.map(c=>`<span>${esc(c)}</span>`).join('')}</div>
@@ -233,7 +236,7 @@ footer{color:var(--mute);font-size:13px;padding:0 0 32px}
     .then(x => x.ok ? x.json() : null)
     .then(j => { if (j && j.pushed_at) {
       const d = new Date(j.pushed_at);
-      upd[r] = { date: d.toLocaleDateString('zh-TW',{year:'numeric',month:'2-digit',day:'2-digit'}),
+      upd[r] = { ts: d.getTime(), date: d.toLocaleDateString('zh-TW',{year:'numeric',month:'2-digit',day:'2-digit'}),
                  isNew: (Date.now() - d.getTime()) < 7*24*60*60*1000 };
     }})
     .catch(() => {})
